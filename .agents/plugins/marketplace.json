@@ -1,0 +1,21 @@
+{
+  "name": "virtual-rop-marketplace",
+  "interface": {
+    "displayName": "Виртуальный РОП"
+  },
+  "plugins": [
+    {
+      "name": "virtual-rop",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Rez0nant/virtual-rop-skill.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

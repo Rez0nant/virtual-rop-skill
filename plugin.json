@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "virtual-rop",
+  "version": "0.1.0",
+  "description": "Анализ переписок открытых линий Битрикс24 с помощью виртуального руководителя отдела продаж.",
+  "repository": "https://github.com/Rez0nant/virtual-rop-skill",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Виртуальный РОП",
+        "shortDescription": "Анализ переписок с заказчиками",
+        "longDescription": "Помогает находить открытые вопросы, риски по документам и способы улучшить коммуникацию с заказчиками.",
+        "category": "Productivity",
+        "capabilities": ["Read"]
+      }
+    }
+  }
+}
