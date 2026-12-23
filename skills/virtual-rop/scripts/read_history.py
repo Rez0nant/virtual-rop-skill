@@ -40,6 +40,22 @@ async def main():
                     if not isinstance(next_offset, int) or next_offset <= offset:
                         raise RuntimeError("Invalid session pagination")
                     offset = next_offset
+                for item in sessions:
+                    item["chatName"] = None
+                    try:
+                        detail = await session.call_tool("get_group_history", {"session_id": item["id"]})
+                        if detail.isError:
+                            continue
+                        page = detail.structuredContent or json.loads(detail.content[0].text)
+                        chat_id = str(item["chatId"])
+                        if str(page.get("sessionId")) != str(item["id"]) or str(page.get("chatId")) != chat_id:
+                            continue
+                        chat = page.get("chat", {}).get(chat_id, {})
+                        name = chat.get("name")
+                        if str(chat.get("id")) == chat_id and isinstance(name, str) and name.strip():
+                            item["chatName"] = name.strip()
+                    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+                        continue
                 print(json.dumps({"sessions": sessions}, ensure_ascii=True))
                 return
             while True:
